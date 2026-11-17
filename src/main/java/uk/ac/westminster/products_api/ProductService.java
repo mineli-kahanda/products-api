@@ -51,4 +51,14 @@ public class ProductService {
                        .filter(p -> p.getName().contains(name))
                        .toList();
     }
+
+    //TUT5 Activity:5 Task:17 - Add getAllSummeries()
+    public List<String> getAllSummaries(){
+        List<String> summaries = new ArrayList<>();
+        for (Product p : products) {
+            summaries.add(p.getSummary());
+        }
+        return summaries;
+    }
+
 }

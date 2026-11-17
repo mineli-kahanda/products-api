@@ -1,6 +1,8 @@
 package uk.ac.westminster.products_api;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDate;
@@ -34,5 +36,7 @@ public class HelloController {
     public String goodbye(){
         return "Goodbye from Spring Boots!";
     }
+
+
 
 }
