@@ -38,12 +38,4 @@ public class DigitalProduct extends Product implements Discountable {
     public String getDownloadUrl() {return downloadUrl;}
     public double getFileSizeMB() {return fileSizeMB;}
 
-    /*
-
-
-    @Override
-    public String getSummary() {
-        return "Digital: " + getName()
-                + " | Download: " + downloadUrl;
-    }*/
 }

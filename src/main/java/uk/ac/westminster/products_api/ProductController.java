@@ -1,6 +1,5 @@
 package uk.ac.westminster.products_api;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -9,8 +8,11 @@ import java.util.List;
 public class ProductController {
 
     // TUT3 Activity 2 Task 5 - Autowire the service
-    @Autowired
-    private ProductService productService;
+    private final ProductService productService;
+
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
 
     // TUT3 Activity 2 Task 7 - GET /products
     @GetMapping("/products")
@@ -24,7 +26,8 @@ public class ProductController {
         return productService.getProductById(id).orElse(null);
     }
 
-    // TUT5 Activity 3 Task 11 - Temporary fix: Jackson cannot build an abstract Product from JSON, so we use a concrete subclass.
+    // TUT5 Activity 3 Task 11 -
+    // temporary fix: Jackson cannot build an abstract Product from JSON, so we use a concrete subclass.
     @PostMapping("/products")
     public Product addProduct(@RequestBody DigitalProduct product) {
         return productService.addProduct(product);
